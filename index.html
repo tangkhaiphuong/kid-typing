@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luyện Gõ Cho Bé</title>
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-YPF9ZLPGS0"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      (function ensureDeviceId() {
+        try {
+          const key = "kidTypingDeviceId";
+          let deviceId = window.localStorage.getItem(key);
+          if (!deviceId) {
+            deviceId = `device_${Math.random().toString(36).slice(2, 10)}${Date.now()
+              .toString(36)
+              .slice(-6)}`;
+            window.localStorage.setItem(key, deviceId);
+          }
+          gtag("config", "G-YPF9ZLPGS0", {
+            user_id: deviceId,
+          });
+        } catch (error) {
+          gtag("config", "G-YPF9ZLPGS0");
+        }
+      })();
+
+      // Config handled above with user_id when available.
+    </script>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2f6df6" />
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f6f7fb;
+        color: #1c1f25;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #root {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        background: #ffffff;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 28px;
+      }
+      .header {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #3f4a5c;
+      }
+      .controls select {
+        border-radius: 10px;
+        border: 1px solid #cfd6ee;
+        padding: 6px 12px;
+        background: #ffffff;
+        font-family: inherit;
+      }
+      .controls label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .range-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #475569;
+      }
+      .range-control input[type="range"] {
+        width: 160px;
+      }
+      .controls .option-label + .option-label::before {
+        content: "|";
+        color: #94a3b8;
+        margin: 0 6px 0 2px;
+      }
+      .name-button {
+        background: none;
+        border: none;
+        color: #2f6df6;
+        font-weight: 700;
+        font-size: 1em;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .name-button:hover {
+        text-decoration: underline;
+      }
+      .header h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+      }
+      .header p {
+        margin: 0;
+        color: #556070;
+      }
+      .panels {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .panel {
+        background: #f8f9ff;
+        border-radius: 16px;
+        padding: 18px;
+        border: 1px solid #e4e7f4;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .panel h2 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .prompt {
+        margin: 0;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 16px;
+        line-height: 1.5;
+        border: 1px dashed #cdd3f2;
+        white-space: pre-line;
+      }
+      .prompt .next-char {
+        color: #dc2626;
+        font-weight: 700;
+        animation: blink-next 1.1s steps(2, end) infinite;
+      }
+      .prompt .space-hidden {
+        color: transparent;
+      }
+      @keyframes blink-next {
+        0%,
+        100% {
+          color: #dc2626;
+        }
+        50% {
+          color: #111827;
+        }
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #3f4a5c;
+      }
+      .badge {
+        background: #ffe7b6;
+        color: #7a5400;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+      .badge.success {
+        background: #d8f4d2;
+        color: #1b6a22;
+      }
+      .input {
+        width: 100%;
+        resize: vertical;
+        min-height: 140px;
+        border-radius: 12px;
+        border: 1px solid #cfd6ee;
+        padding: 12px;
+        font-size: 2em;
+        font-family: inherit;
+      }
+      .modal-input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #cfd6ee;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-family: inherit;
+        margin-bottom: 16px;
+      }
+      .input:focus::placeholder {
+        color: transparent;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .actions-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .keyboard {
+        background: #f1f5ff;
+        border-radius: 16px;
+        padding: 14px;
+        border: 1px solid #e4e7f4;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .keyboard-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .keyboard-hint {
+        font-size: 12px;
+        color: #64748b;
+      }
+      .finger-hint {
+        margin-top: 6px;
+        font-size: 13px;
+        color: #475569;
+      }
+      .finger-name {
+        font-weight: 700;
+        color: #1f2937;
+      }
+      .telex-hint {
+        font-size: 16px;
+        color: #1f2937;
+        text-align: right;
+      }
+      .hint-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .key.home {
+        text-decoration: underline;
+      }
+      .keyboard-toggle {
+        background: #e2e8f0;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+      .keyboard-toggle:hover {
+        background: #cbd5e1;
+      }
+      .keyboard-row {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .key {
+        min-width: 36px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1px solid #d9e0f5;
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .key.home {
+        text-decoration: underline;
+      }
+      .key.space {
+        min-width: 180px;
+      }
+      .key.active {
+        background: #fee2e2;
+        border-color: #f87171;
+        color: #b91c1c;
+        box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+      }
+      button {
+        background: #2f6df6;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button i {
+        margin-right: 6px;
+      }
+      button:hover {
+        background: #1e57d3;
+      }
+      .btn-start {
+        background: #2e9d4d;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .btn-start:hover {
+        background: #23773a;
+      }
+      .btn-stop {
+        background: #e53935;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .btn-stop:hover {
+        background: #b02a27;
+      }
+      button:disabled {
+        background: #cbd5f5;
+        color: #ffffff;
+        cursor: not-allowed;
+      }
+      .hint {
+        font-size: 13px;
+        color: #6c7685;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 10;
+      }
+      .modal-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 24px;
+        max-width: 640px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 18px 50px rgba(27, 40, 74, 0.2);
+      }
+      .modal-card h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+      .modal-card p {
+        margin: 0 0 20px;
+        color: #4a5568;
+      }
+      .results-list {
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+        text-align: left;
+        max-height: 320px;
+        overflow-y: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+      }
+      .results-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid #edf2f7;
+        font-size: 14px;
+      }
+      .results-item:last-child {
+        border-bottom: none;
+      }
+      .results-time {
+        font-weight: 600;
+        color: #1f2937;
+      }
+      .results-date {
+        color: #6b7280;
+      }
+      .results-name {
+        font-weight: 700;
+        color: #1f2937;
+      }
+      .details-list {
+        text-align: left;
+        margin: 0 0 16px;
+        color: #374151;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .details-label {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .btn-close {
+        background: #2f6df6;
+      }
+      .btn-close:hover {
+        background: #1e57d3;
+      }
+      @media (max-width: 900px) {
+        .page {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+      const PRACTICE_LINES = [
+        "Bé chăm chỉ tập gõ mỗi ngày, giữ lưng thẳng, mắt nhìn màn hình, tay đặt đúng vị trí.",
+        "Sáng nay trời trong xanh, bé ngồi bàn học, luyện gõ câu mới và mỉm cười tự tin.",
+        "Cô giáo dặn bé gõ chậm mà chắc, chú ý dấu câu, khoảng cách, và chữ hoa đầu câu.",
+        "Sau giờ học, bé đọc sách thiếu nhi, rồi gõ lại nội dung để nhớ từ vựng.",
+        "Mẹ chuẩn bị đồng hồ bấm giờ, bé bắt đầu gõ, cố giữ nhịp đều và chính xác.",
+        "Bé nghe tiếng chim hót ngoài cửa, vẫn tập trung gõ câu dài với dấu sắc và huyền.",
+        "Bàn phím sạch sẽ, tay bé khô ráo, từng ký tự xuất hiện rõ ràng trên màn hình.",
+        "Bé luyện gõ câu có chữ hoa, ví dụ Tên Riêng, và học cách đặt dấu chấm.",
+        "Khi gõ xong, bé đọc lại câu, sửa lỗi chính tả, rồi lưu kết quả vào bảng.",
+        "Bé thích câu về biển xanh, sóng vỗ, và thuyền nhỏ, nên gõ đi gõ lại.",
+        "Buổi tối, cả nhà yên tĩnh, bé tập gõ thêm vài câu trước khi đi ngủ.",
+        "Bé đặt mục tiêu gõ đúng dấu, không bỏ khoảng trắng, và giữ tốc độ vừa phải.",
+        "Thầy giáo khuyến khích bé nghe nhịp thở, giữ bình tĩnh, rồi gõ từng từ.",
+        "Bé xem đồng hồ, bắt đầu gõ, và kết thúc khi hoàn thành đủ số câu yêu cầu.",
+        "Câu hôm nay nói về bầu trời, mây trắng, và mặt trời rực rỡ, bé gõ thật đẹp.",
+        "Bé luyện gõ trong thư viện, không gây ồn, chỉ nghe tiếng phím lách cách nhẹ.",
+        "Mỗi khi sai, bé dừng lại, sửa ngay, rồi tiếp tục gõ đến hết câu.",
+        "Bé rất vui khi đạt độ chính xác cao, được mẹ khen và thưởng một ngôi sao.",
+        "Câu luyện tập có chữ hoa đầu dòng, bé nhớ nhấn phím Shift đúng lúc.",
+        "Bé tập gõ câu kể chuyện, gồm nhiều từ dài, nên cần chú ý từng dấu.",
+        "Màn hình sáng rõ, bé ngồi ngay ngắn, gõ từng chữ bằng hai tay cân đối.",
+        "Bé thích câu về hoa phượng, sân trường, và tiếng trống, nên luyện gõ rất chăm.",
+        "Bé mở trang luyện gõ, chọn cỡ chữ lớn, rồi bắt đầu với tâm trạng hứng khởi.",
+        "Bé học cách đặt dấu hỏi, dấu ngã, và dấu nặng để câu văn đúng nghĩa.",
+        "Bé luyện gõ câu ngắn rồi câu dài, tăng dần độ khó nhưng vẫn giữ chính xác.",
+        "Sau khi hoàn thành, bé xem thời gian, ghi nhớ kết quả, và quyết tâm cải thiện.",
+        "Bé nghe nhạc nhẹ, giữ nhịp gõ đều, mắt nhìn câu mẫu ở khung trên.",
+        "Bé thường nghỉ ngơi giữa các lượt, uống nước, rồi tiếp tục gõ với tinh thần mới.",
+        "Mẹ nhắc bé không gõ quá nhanh, hãy ưu tiên đúng dấu và đúng khoảng cách.",
+        "Bé tập gõ câu về gia đình, có chữ hoa đầu tên riêng, và dấu chấm cuối.",
+        "Câu luyện gõ nhắc bé giữ tư thế tốt, vai thả lỏng, và cổ tay thoải mái.",
+        "Bé học cách gõ dấu phẩy, tách ý rõ ràng, giúp câu văn dễ đọc.",
+        "Bé luyện gõ câu có từ dài như truyền thống, trường học, và tình bạn.",
+        "Khi hoàn thành bài, bé tự thưởng một cái vỗ tay, rồi chuẩn bị câu mới.",
+        "Bé gõ câu về mùa hè rực rỡ, tiếng ve kêu, và sân trường náo nhiệt.",
+        "Bé luyện gõ câu về mùa đông lạnh, áo ấm, và ly sữa nóng buổi tối.",
+        "Câu mẫu nhắc bé yêu thiên nhiên, trồng cây xanh, và bảo vệ môi trường.",
+        "Bé gõ câu kể chuyện cổ tích, có nhân vật tốt bụng, và kết thúc vui vẻ.",
+        "Bé tập gõ câu về chiếc xe đạp mới, chạy quanh sân, và tiếng cười.",
+        "Bé ghi nhớ vị trí chữ cái, đặt ngón tay đúng hàng, rồi gõ từng từ.",
+        "Bé kiên trì luyện tập, mỗi ngày một chút, để kỹ năng gõ ngày càng tốt.",
+        "Câu luyện tập về con mèo nhỏ, nằm trên ghế, mắt lim dim và rất hiền.",
+        "Bé gõ câu về chú chó trung thành, chạy theo chủ, vẫy đuôi vui nhộn.",
+        "Bé luyện gõ câu về bữa sáng, có bánh mì, sữa ấm, và trái cây tươi.",
+        "Bé luyện gõ câu nói về bạn bè, cùng nhau học, cùng nhau chơi, và chia sẻ.",
+        "Bé gõ câu về chiếc bút mới, mực xanh, viết êm, và rất đẹp lắm.",
+        "Câu luyện tập nhắc bé nhớ chấm câu đúng, không bỏ dấu, và giữ câu rõ ràng.",
+        "Bé gõ câu về con cá vàng, bơi trong bể, vẩy lấp lánh dưới ánh đèn.",
+        "Bé luyện gõ câu về vườn rau, lá xanh mướt, và mùi đất sau mưa.",
+        "Bé tập gõ câu về chuyến đi chơi, xe chạy êm, và cảnh đẹp hai bên.",
+        "Bé gõ câu về lớp học, bảng sạch, phấn trắng, và những bài học mới.",
+        "Bé luyện gõ câu nói về tình yêu gia đình, sự ấm áp, và niềm vui.",
+        "Bé gõ câu về ngày lễ, cờ hoa rực rỡ, và tiếng nhạc vang xa.",
+        "Bé luyện gõ câu về chiếc ô màu đỏ, che mưa, và giữ quần áo khô.",
+        "Bé gõ câu nói về mùa xuân, hoa nở, chim hót, và gió nhẹ mát.",
+        "Bé luyện gõ câu về mùa thu, lá vàng rơi, và con đường yên tĩnh.",
+        "Bé gõ câu kể về chuyến thăm bà, ăn bánh, nghe kể chuyện, và cười vui.",
+        "Bé luyện gõ câu về trường học mới, bạn mới, và những trò chơi thú vị.",
+        "Bé gõ câu về bầu trời đêm, sao lấp lánh, trăng sáng, và gió mát.",
+        "Bé luyện gõ câu về chiếc đèn bàn, ánh sáng dịu, và góc học yên ả.",
+        "Bé gõ câu về con thỏ trắng, tai dài, chạy nhanh, và rất đáng yêu.",
+        "Bé luyện gõ câu về con voi to, bước chậm, và chiếc vòi dài đặc biệt.",
+        "Bé gõ câu về con sóc, nhảy trên cành, tìm hạt, và cất vào hang.",
+        "Bé luyện gõ câu về chú ong, bay quanh hoa, hút mật, và làm mật ngọt.",
+        "Bé gõ câu về dòng sông, nước chảy êm, thuyền trôi, và bờ xanh mát.",
+        "Bé luyện gõ câu về ngọn núi, mây phủ, đường dốc, và không khí trong lành.",
+        "Bé gõ câu về cánh đồng lúa, gió thổi, sóng vàng, và hương thơm dịu.",
+        "Bé luyện gõ câu về khu chợ sáng, người mua bán, tiếng rao, và mùi thơm.",
+        "Bé gõ câu về bữa trưa, canh nóng, cơm trắng, và rau xanh giòn tươi.",
+        "Bé luyện gõ câu về ngày mưa, áo mưa, đôi ủng, và đường phố ướt.",
+        "Bé gõ câu về ngày nắng, mũ rộng vành, nước mát, và bóng cây râm.",
+        "Bé luyện gõ câu về chiếc xe buýt, chạy qua phố, chở người, và tiếng còi.",
+        "Bé gõ câu về thư viện, sách xếp ngay ngắn, không khí yên lặng, và mùi giấy.",
+        "Bé luyện gõ câu về sân chơi, cầu trượt, xích đu, và tiếng cười rộn ràng.",
+        "Bé gõ câu về bức tranh, màu sắc tươi, hình ngôi nhà, và cây xanh.",
+        "Bé luyện gõ câu về giờ ra chơi, bạn bè chạy nhảy, và tiếng cười vang.",
+        "Bé gõ câu về món phở, nước dùng thơm, sợi mềm, và rau tươi ngon.",
+        "Bé luyện gõ câu về chiếc bánh kem, màu trắng, nến sáng, và lời chúc tốt.",
+        "Bé gõ câu về buổi sinh nhật, quà nhỏ, tiếng hát, và niềm vui sum họp.",
+        "Bé luyện gõ câu về con đường làng, hàng tre xanh, gió mát, và tiếng chim.",
+        "Bé gõ câu về buổi sáng, tiếng chuông báo thức, và ly sữa ấm thơm.",
+        "Bé luyện gõ câu về buổi tối, ánh đèn vàng, câu chuyện hay, và giấc ngủ ngon.",
+        "Bé gõ câu về bông hoa hướng dương, quay theo nắng, màu vàng rực rỡ.",
+        "Bé luyện gõ câu về bãi biển, cát mềm, nước mát, và sóng vỗ nhẹ.",
+        "Bé gõ câu về chuyến dã ngoại, bánh ngọt, nước trái cây, và trò chơi nhóm.",
+        "Bé luyện gõ câu về chiếc diều, bay cao, dây căng, và trời xanh rộng.",
+        "Bé gõ câu về con tàu, hú còi, rời ga, và những chuyến đi xa.",
+        "Bé luyện gõ câu về chiếc đàn, âm thanh dịu, học nốt nhạc, và ngón tay.",
+        "Bé gõ câu về chú cá heo, nhảy lên, phun nước, và lượn vòng vui.",
+        "Bé luyện gõ câu về giỏ trái cây, táo đỏ, chuối vàng, và cam thơm.",
+        "Bé gõ câu về chiếc ghế gỗ, ngồi êm, không lắc, và chắc chắn lắm.",
+        "Bé luyện gõ câu về chiếc áo mới, màu xanh, mặc vừa, và cảm thấy thích.",
+        "Bé gõ câu về quyển vở mới, giấy trắng, dòng kẻ, và bìa đẹp nữa.",
+        "Bé luyện gõ câu về tiếng mưa rơi, gõ nhịp, và mùi đất thơm mát.",
+        "Bé gõ câu về con chim sẻ, nhảy nhót, tìm hạt, và gọi bạn nhau.",
+        "Bé luyện gõ câu về chiếc cầu, bắc qua sông, vững chắc, và an toàn.",
+        "Bé gõ câu về ngọn nến, cháy sáng, ấm áp, và tạo ánh sáng dịu.",
+        "Bé luyện gõ câu về lớp năng khiếu, học vẽ, học đàn, và rèn tính kiên trì.",
+        "Bé gõ câu về chiếc balo, đựng sách, đựng bút, và đi học hằng ngày.",
+        "Bé luyện gõ câu về bức ảnh gia đình, ai cũng cười, và không khí ấm áp.",
+      ];
+
+      const getRandomLines = (count, sourceLines) => {
+        const linesSource = sourceLines || PRACTICE_LINES;
+        const lines = [];
+        while (lines.length < count) {
+          const nextLine =
+            linesSource[Math.floor(Math.random() * linesSource.length)];
+          if (!lines.includes(nextLine)) {
+            lines.push(nextLine);
+          }
+        }
+        return lines;
+      };
+
+      const normalizeForCompare = (text, useAccents, useCase, useWhitespace) => {
+        let normalized = text;
+        if (!useWhitespace) {
+          normalized = normalized.replace(/\s+/g, "");
+        }
+        if (!useAccents) {
+          normalized = normalized
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D");
+        }
+        if (!useCase) {
+          normalized = normalized.toLowerCase();
+        }
+        return normalized;
+      };
+
+      const getAccuracy = (target, typed, useAccents, useCase, useWhitespace) => {
+        if (!typed.length) return 100;
+        const normalizedTarget = normalizeForCompare(
+          target,
+          useAccents,
+          useCase,
+          useWhitespace,
+        );
+        const normalizedTyped = normalizeForCompare(
+          typed,
+          useAccents,
+          useCase,
+          useWhitespace,
+        );
+        let correct = 0;
+        for (let i = 0; i < normalizedTyped.length; i += 1) {
+          if (normalizedTyped[i] === normalizedTarget[i]) {
+            correct += 1;
+          }
+        }
+        return Math.round((correct / normalizedTyped.length) * 100);
+      };
+
+      const getKeyHint = (char) => {
+        if (!char) return null;
+        if (char === " ") return "space";
+        const normalized = normalizeForCompare(char, false, false, true);
+        return normalized ? normalized[0] : null;
+      };
+
+      const FINGER_HINTS = {
+        q: "Ngón út tay trái",
+        w: "Ngón áp út tay trái",
+        e: "Ngón giữa tay trái",
+        r: "Ngón trỏ tay trái",
+        t: "Ngón trỏ tay trái",
+        y: "Ngón trỏ tay phải",
+        u: "Ngón trỏ tay phải",
+        i: "Ngón giữa tay phải",
+        o: "Ngón áp út tay phải",
+        p: "Ngón út tay phải",
+        a: "Ngón út tay trái",
+        s: "Ngón áp út tay trái",
+        d: "Ngón giữa tay trái",
+        f: "Ngón trỏ tay trái",
+        g: "Ngón trỏ tay trái",
+        h: "Ngón trỏ tay phải",
+        j: "Ngón trỏ tay phải",
+        k: "Ngón giữa tay phải",
+        l: "Ngón áp út tay phải",
+        z: "Ngón út tay trái",
+        x: "Ngón áp út tay trái",
+        c: "Ngón giữa tay trái",
+        v: "Ngón trỏ tay trái",
+        b: "Ngón trỏ tay trái",
+        n: "Ngón trỏ tay phải",
+        m: "Ngón trỏ tay phải",
+        space: "Ngón cái",
+      };
+
+      const getFingerHint = (key) =>
+        key && FINGER_HINTS[key] ? FINGER_HINTS[key] : "Ngón trỏ";
+
+      const formatDuration = (milliseconds) => {
+        const totalSeconds = Math.max(0, Math.round(milliseconds / 1000));
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${minutes} phút ${seconds} giây`;
+      };
+
+      function App() {
+        const [lineCount, setLineCount] = React.useState(1);
+        const [targetLines, setTargetLines] = React.useState(() =>
+          getRandomLines(1, PRACTICE_LINES),
+        );
+        const [typed, setTyped] = React.useState("");
+        const [readFontScale, setReadFontScale] = React.useState(2.2);
+        const [typeFontScale, setTypeFontScale] = React.useState(2);
+        const [accuracyUseAccents, setAccuracyUseAccents] = React.useState(true);
+        const [accuracyUseCase, setAccuracyUseCase] = React.useState(true);
+        const [accuracyUseWhitespace, setAccuracyUseWhitespace] =
+          React.useState(true);
+        const [isRunning, setIsRunning] = React.useState(false);
+        const [startTime, setStartTime] = React.useState(null);
+        const [elapsedMs, setElapsedMs] = React.useState(0);
+        const [showModal, setShowModal] = React.useState(false);
+        const [completedText, setCompletedText] = React.useState("");
+        const [results, setResults] = React.useState([]);
+        const [showResults, setShowResults] = React.useState(false);
+        const [showResume, setShowResume] = React.useState(false);
+        const [resumeSession, setResumeSession] = React.useState(null);
+        const [kidName, setKidName] = React.useState("");
+        const [showNamePrompt, setShowNamePrompt] = React.useState(false);
+        const [selectedResult, setSelectedResult] = React.useState(null);
+        const [showKeyboard, setShowKeyboard] = React.useState(true);
+        const inputRef = React.useRef(null);
+
+        const targetText = React.useMemo(
+          () => targetLines.join("\n"),
+          [targetLines],
+        );
+
+        const accuracy = React.useMemo(
+          () =>
+            getAccuracy(
+              targetText,
+              typed,
+              accuracyUseAccents,
+              accuracyUseCase,
+              accuracyUseWhitespace,
+            ),
+          [targetText, typed, accuracyUseAccents, accuracyUseCase, accuracyUseWhitespace],
+        );
+
+        const isComplete =
+          normalizeForCompare(
+            targetText,
+            accuracyUseAccents,
+            accuracyUseCase,
+            accuracyUseWhitespace,
+          ) ===
+          normalizeForCompare(
+            typed,
+            accuracyUseAccents,
+            accuracyUseCase,
+            accuracyUseWhitespace,
+          );
+
+        const nextCharIndex = Math.min(typed.length, targetText.length);
+        const nextChar = targetText[nextCharIndex] || "";
+        const keyHint = getKeyHint(nextChar);
+        const fingerHint = getFingerHint(keyHint);
+
+        const handleChange = (event) => {
+          setTyped(event.target.value);
+        };
+
+        const handleReset = () => {
+          setTargetLines(getRandomLines(lineCount, PRACTICE_LINES));
+          setTyped("");
+        };
+
+        const handleStart = () => {
+          setElapsedMs(0);
+          setStartTime(Date.now());
+          setIsRunning(true);
+          setTyped("");
+          setTimeout(() => {
+            if (inputRef.current) {
+              inputRef.current.focus();
+            }
+          }, 0);
+          if (typeof gtag === "function") {
+            gtag("event", "typing_start", {
+              sentence_count: lineCount,
+            });
+          }
+        };
+
+        const handleStop = () => {
+          if (!isRunning || !startTime) return;
+          if (!typed.trim()) {
+            setCompletedText("Bé đã quên gõ.");
+            setShowModal(true);
+            setIsRunning(false);
+            clearSession();
+            return;
+          }
+          const duration = Date.now() - startTime;
+          setElapsedMs(duration);
+          setIsRunning(false);
+          const completedMessage = `Bé hoàn thành trong ${formatDuration(
+            duration,
+          )}!`;
+          setCompletedText(completedMessage);
+          setShowModal(true);
+          saveResult(duration, accuracy, lineCount);
+          clearSession();
+          if (typeof gtag === "function") {
+            gtag("event", "typing_stop", {
+              duration_ms: duration,
+              accuracy,
+              sentence_count: lineCount,
+            });
+          }
+        };
+
+        const clearSession = () => {
+          try {
+            window.localStorage.removeItem("kidTypingSession");
+          } catch (error) {
+            console.warn("Không thể xoá phiên đang chạy.", error);
+          }
+        };
+
+        const handleResume = () => {
+          if (!resumeSession) return;
+          setLineCount(resumeSession.lineCount || 1);
+          setTargetLines(resumeSession.targetLines || PRACTICE_LINES.slice(0, 1));
+          setTyped(resumeSession.typed || "");
+          setStartTime(resumeSession.startTime || Date.now());
+          setIsRunning(true);
+          setElapsedMs(Date.now() - (resumeSession.startTime || Date.now()));
+          setShowResume(false);
+        };
+
+        const handleDiscard = () => {
+          setShowResume(false);
+          setResumeSession(null);
+          clearSession();
+        };
+
+        const handleOpenNamePrompt = () => {
+          setShowNamePrompt(true);
+        };
+
+        const normalizeKidName = (name) =>
+          name.replace(/\s+/g, " ").trim();
+
+        const handleSaveKidName = () => {
+          const trimmed = normalizeKidName(kidName);
+          if (!trimmed) return;
+          try {
+            window.localStorage.setItem("kidTypingKidName", trimmed);
+          } catch (error) {
+            console.warn("Không thể lưu tên bé.", error);
+          }
+          setKidName(trimmed);
+          setShowNamePrompt(false);
+        };
+
+        const saveResult = (duration, accuracyValue, countValue) => {
+          const entry = {
+            timestamp: new Date().toISOString(),
+            duration,
+            accuracy: accuracyValue,
+            lineCount: countValue,
+            kidName: kidName || "",
+            typedText: typed,
+            targetText,
+          };
+          setResults((prevResults) => {
+            const nextResults = [entry, ...prevResults].slice(0, 100);
+            try {
+              window.localStorage.setItem(
+                "kidTypingResults",
+                JSON.stringify(nextResults),
+              );
+            } catch (error) {
+              console.warn("Không thể lưu kết quả.", error);
+            }
+            return nextResults;
+          });
+        };
+
+        React.useEffect(() => {
+          if (!isRunning || !startTime) return undefined;
+          const timerId = window.setInterval(() => {
+            setElapsedMs(Date.now() - startTime);
+          }, 500);
+          return () => window.clearInterval(timerId);
+        }, [isRunning, startTime]);
+
+        React.useEffect(() => {
+          const handleBeforeUnload = (event) => {
+            if (!isRunning) return;
+            event.preventDefault();
+            event.returnValue = "";
+          };
+          window.addEventListener("beforeunload", handleBeforeUnload);
+          return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+        }, [isRunning]);
+
+        React.useEffect(() => {
+          if (!isRunning || !startTime || !isComplete) return;
+          if (!typed.trim()) {
+            setCompletedText("Bé đã quên gõ.");
+            setShowModal(true);
+            setIsRunning(false);
+            clearSession();
+            return;
+          }
+          const duration = Date.now() - startTime;
+          setElapsedMs(duration);
+          setIsRunning(false);
+          const completedMessage = `Bé hoàn thành trong ${formatDuration(
+            duration,
+          )}!`;
+          setCompletedText(completedMessage);
+          setShowModal(true);
+          saveResult(duration, accuracy, lineCount);
+          clearSession();
+          if (typeof gtag === "function") {
+            gtag("event", "typing_complete", {
+              duration_ms: duration,
+              accuracy,
+              sentence_count: lineCount,
+            });
+          }
+        }, [isRunning, startTime, isComplete]);
+
+        React.useEffect(() => {
+          try {
+            const savedLineCount = Number(
+              window.localStorage.getItem("kidTypingLineCount"),
+            );
+            const savedReadFontScale = Number(
+              window.localStorage.getItem("kidTypingReadFontScale"),
+            );
+            const savedTypeFontScale = Number(
+              window.localStorage.getItem("kidTypingTypeFontScale"),
+            );
+            const savedAccuracyUseAccents = window.localStorage.getItem(
+              "kidTypingAccuracyUseAccents",
+            );
+            const savedAccuracyUseCase = window.localStorage.getItem(
+              "kidTypingAccuracyUseCase",
+            );
+            const savedAccuracyUseWhitespace = window.localStorage.getItem(
+              "kidTypingAccuracyUseWhitespace",
+            );
+            const initialLineCount =
+              !Number.isNaN(savedLineCount) && savedLineCount >= 1
+                ? Math.min(5, savedLineCount)
+                : lineCount;
+            if (
+              savedAccuracyUseAccents === "true" ||
+              savedAccuracyUseAccents === "false"
+            ) {
+              setAccuracyUseAccents(savedAccuracyUseAccents === "true");
+            }
+            if (savedAccuracyUseCase === "true" || savedAccuracyUseCase === "false") {
+              setAccuracyUseCase(savedAccuracyUseCase === "true");
+            }
+            if (
+              savedAccuracyUseWhitespace === "true" ||
+              savedAccuracyUseWhitespace === "false"
+            ) {
+              setAccuracyUseWhitespace(savedAccuracyUseWhitespace === "true");
+            }
+            if (!Number.isNaN(savedReadFontScale) && savedReadFontScale > 0) {
+              setReadFontScale(savedReadFontScale);
+            }
+            if (!Number.isNaN(savedTypeFontScale) && savedTypeFontScale > 0) {
+              setTypeFontScale(savedTypeFontScale);
+            }
+            setLineCount(initialLineCount);
+            setTargetLines(
+              getRandomLines(initialLineCount, PRACTICE_LINES),
+            );
+            const savedResults = window.localStorage.getItem("kidTypingResults");
+            if (savedResults) {
+              const parsedResults = JSON.parse(savedResults);
+              if (Array.isArray(parsedResults)) {
+                setResults(parsedResults.slice(0, 100));
+              }
+            }
+            const savedKidName = window.localStorage.getItem("kidTypingKidName");
+            if (savedKidName && savedKidName.trim()) {
+              setKidName(savedKidName.trim());
+            } else {
+              setShowNamePrompt(true);
+            }
+            const savedSession = window.localStorage.getItem("kidTypingSession");
+            if (savedSession) {
+              const parsedSession = JSON.parse(savedSession);
+              if (parsedSession && parsedSession.isRunning) {
+                setResumeSession(parsedSession);
+                setShowResume(true);
+              }
+            }
+            const savedKeyboard = window.localStorage.getItem(
+              "kidTypingShowKeyboard",
+            );
+            if (savedKeyboard === "true" || savedKeyboard === "false") {
+              setShowKeyboard(savedKeyboard === "true");
+            }
+          } catch (error) {
+            console.warn("Không thể đọc tuỳ chọn đã lưu.", error);
+          }
+        }, []);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingLineCount",
+              String(lineCount),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu số câu.", error);
+          }
+        }, [lineCount]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingAccuracyUseAccents",
+              String(accuracyUseAccents),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu tuỳ chọn dấu.", error);
+          }
+        }, [accuracyUseAccents]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingAccuracyUseCase",
+              String(accuracyUseCase),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu tuỳ chọn hoa thường.", error);
+          }
+        }, [accuracyUseCase]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingAccuracyUseWhitespace",
+              String(accuracyUseWhitespace),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu tuỳ chọn khoảng trắng.", error);
+          }
+        }, [accuracyUseWhitespace]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingReadFontScale",
+              String(readFontScale),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu cỡ chữ đọc.", error);
+          }
+        }, [readFontScale]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingTypeFontScale",
+              String(typeFontScale),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu cỡ chữ gõ.", error);
+          }
+        }, [typeFontScale]);
+
+        React.useEffect(() => {
+          if (!isRunning || !startTime) return;
+          try {
+            const payload = {
+              isRunning: true,
+              startTime,
+              typed,
+              targetLines,
+              lineCount,
+            };
+            window.localStorage.setItem(
+              "kidTypingSession",
+              JSON.stringify(payload),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu phiên đang chạy.", error);
+          }
+        }, [isRunning, startTime, typed, targetLines, lineCount]);
+
+        React.useEffect(() => {
+          if (!isRunning) {
+            clearSession();
+          }
+        }, [isRunning]);
+
+        React.useEffect(() => {
+          try {
+            window.localStorage.setItem(
+              "kidTypingShowKeyboard",
+              String(showKeyboard),
+            );
+          } catch (error) {
+            console.warn("Không thể lưu trạng thái bàn phím.", error);
+          }
+        }, [showKeyboard]);
+
+
+        return (
+          <div className="page" style={{ fontSize: "1rem" }}>
+            <header className="header">
+              <div>
+                <h1>
+                  Luyện Gõ cho Bé
+                  {kidName ? (
+                    <span>
+                      {" - "}
+                      <button
+                        type="button"
+                        className="name-button"
+                        onClick={handleOpenNamePrompt}
+                        aria-label="Đổi tên bé"
+                      >
+                        {kidName}
+                      </button>
+                    </span>
+                  ) : (
+                    ""
+                  )}
+                </h1>
+                <p>
+                  Hãy gõ giống hết câu ở bên trên. Độ chính xác rất quan trọng!
+                </p>
+              </div>
+              <div className="controls">
+                {!isRunning && (
+                  <button type="button" onClick={handleReset}>
+                    <i className="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    Câu Mới
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowResults(true);
+                    if (typeof gtag === "function") {
+                      gtag("event", "results_view");
+                    }
+                  }}
+                >
+                  <i className="fa-solid fa-list-check" aria-hidden="true"></i>
+                  Xem kết quả
+                </button>
+                <label
+                  className="option-label"
+                  title="Bật/tắt chế độ kiểm tra độ chính xác câu có dấu/không dấu"
+                >
+                  Có dấu
+                  <input
+                    type="checkbox"
+                    checked={accuracyUseAccents}
+                    onChange={(event) => setAccuracyUseAccents(event.target.checked)}
+                  />
+                </label>
+                <label
+                  className="option-label"
+                  title="Bật/tắt chế độ kiểm tra độ chính xác câu có chữ hoa thường hoặc bỏ qua"
+                >
+                  Hoa thường
+                  <input
+                    type="checkbox"
+                    checked={accuracyUseCase}
+                    onChange={(event) => setAccuracyUseCase(event.target.checked)}
+                  />
+                </label>
+                <label
+                  className="option-label"
+                  title="Bật/tắt chế độ kiểm tra độ chính xác theo khoảng trắng"
+                >
+                  Khoảng trắng
+                  <input
+                    type="checkbox"
+                    checked={accuracyUseWhitespace}
+                    onChange={(event) =>
+                      setAccuracyUseWhitespace(event.target.checked)
+                    }
+                  />
+                </label>
+                <label className="option-label">
+                  Số câu
+                  <select
+                    value={lineCount}
+                    onChange={(event) => {
+                      const nextCount = Number(event.target.value);
+                      setLineCount(nextCount);
+                      setTargetLines(
+                        getRandomLines(nextCount, PRACTICE_LINES),
+                      );
+                      setTyped("");
+                    }}
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </label>
+              </div>
+            </header>
+            <main className="panels">
+              <section className="panel">
+                <div className="panel-header">
+                  <h2>Đọc Và Nhìn</h2>
+                  <div className="range-control">
+                  <span>Cỡ chữ đọc</span>
+                  <input
+                    type="range"
+                    min="1.4"
+                    max="3"
+                    step="0.1"
+                    value={readFontScale}
+                    onChange={(event) => setReadFontScale(Number(event.target.value))}
+                  />
+                  <span>{readFontScale.toFixed(1)}x</span>
+                  </div>
+                </div>
+                <p
+                  className="prompt"
+                  aria-label="Câu mẫu"
+                  style={{ fontSize: `${readFontScale}em` }}
+                >
+                  {targetText.split("").map((char, index) => {
+                    const isNext = index === nextCharIndex;
+                    const isSpace = char === " ";
+                    if (isSpace && isNext) {
+                      return (
+                        <span key={`${char}-${index}`} className="next-char">
+                          ␣
+                        </span>
+                      );
+                    }
+                    if (isSpace) {
+                      return (
+                        <span key={`${char}-${index}`} className="space-hidden">
+                          {" "}
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        key={`${char}-${index}`}
+                        className={isNext ? "next-char" : ""}
+                      >
+                        {char}
+                      </span>
+                    );
+                  })}
+                </p>
+                <div className="status">
+                  <span>Độ chính xác: {accuracy}%</span>
+                  <span className={isComplete ? "badge success" : "badge"}>
+                    {isComplete ? "Giỏi lắm!" : "Cố lên!"}
+                  </span>
+                </div>
+              </section>
+              <section className="panel">
+                <div className="panel-header">
+                  <h2>Gõ Ở Đây</h2>
+                  <div className="range-control">
+                    <span>Cỡ chữ gõ</span>
+                    <input
+                      type="range"
+                      min="1.4"
+                      max="3"
+                      step="0.1"
+                      value={typeFontScale}
+                      onChange={(event) => setTypeFontScale(Number(event.target.value))}
+                    />
+                    <span>{typeFontScale.toFixed(1)}x</span>
+                  </div>
+                </div>
+                <textarea
+                  className="input"
+                  ref={inputRef}
+                  value={typed}
+                  onChange={handleChange}
+                  placeholder="Bắt đầu gõ câu văn..."
+                  rows={Math.max(3, lineCount)}
+                  disabled={!isRunning}
+                  style={{ fontSize: `${typeFontScale}em` }}
+                />
+                <div className="actions">
+                  <div className="actions-row">
+                    {!isRunning && (
+                      <button
+                        type="button"
+                        onClick={handleStart}
+                        className="btn-start"
+                      >
+                        <i className="fa-solid fa-play" aria-hidden="true"></i>
+                        Bắt đầu
+                      </button>
+                    )}
+                    {isRunning && (
+                      <button
+                        type="button"
+                        onClick={handleStop}
+                        className="btn-stop"
+                      >
+                        <i className="fa-solid fa-stop" aria-hidden="true"></i>
+                        Kết thúc
+                      </button>
+                    )}
+                  </div>
+                  <span className="hint">
+                    Thời gian: {formatDuration(elapsedMs)}
+                  </span>
+                </div>
+                <div className="hint-row">
+                  <span className="hint">
+                    Mẹo: dùng cả dấu cách và dấu câu nhé.
+                  </span>
+                  <div className="telex-hint">
+                    Telex: aa=â, aw=ă, ee=ê, oo=ô, ow=ơ, uw=ư, dd=đ, s=sắc,
+                    f=huyền, r=hỏi, x=ngã, j=nặng.
+                  </div>
+                </div>
+              </section>
+              <section className="panel">
+                <div className="panel-header">
+                  <h2>Bàn phím</h2>
+                  <button
+                    type="button"
+                    className="keyboard-toggle"
+                    onClick={() => setShowKeyboard((value) => !value)}
+                  >
+                    <i
+                      className={`fa-solid fa-chevron-${
+                        showKeyboard ? "up" : "down"
+                      }`}
+                      aria-hidden="true"
+                    ></i>
+                    {showKeyboard ? "Thu gọn" : "Mở rộng"}
+                  </button>
+                </div>
+                <div className="keyboard" aria-label="Bàn phím gợi ý">
+                  <div className="keyboard-header">
+                    <span className="keyboard-hint">
+                      Gợi ý ngón tay: F & J là vị trí chuẩn.
+                    </span>
+                  </div>
+                  {showKeyboard && (
+                    <div>
+                      {[
+                        ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+                        ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+                        ["z", "x", "c", "v", "b", "n", "m"],
+                      ].map((row) => (
+                        <div className="keyboard-row" key={row.join("")}>
+                          {row.map((key) => (
+                            <span
+                              key={key}
+                              className={`key${
+                                keyHint === key ? " active" : ""
+                              }${key === "f" || key === "j" ? " home" : ""}`}
+                            >
+                              {key}
+                            </span>
+                          ))}
+                        </div>
+                      ))}
+                      <div className="keyboard-row">
+                        <span
+                          className={`key space${
+                            keyHint === "space" ? " active" : ""
+                          }`}
+                        >
+                          ␣
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                  <div className="finger-hint">
+                    Ngón tay: <span className="finger-name">{fingerHint}</span>
+                  </div>
+                </div>
+              </section>
+            </main>
+            {showModal && (
+              <div className="modal" role="dialog" aria-modal="true">
+                <div className="modal-card">
+                  <h3>Hoàn thành</h3>
+                  <p>{completedText}</p>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    onClick={() => setShowModal(false)}
+                  >
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    Đóng
+                  </button>
+                </div>
+              </div>
+            )}
+            {showResults && (
+              <div className="modal" role="dialog" aria-modal="true">
+                <div className="modal-card">
+                  <h3>Kết quả gần đây</h3>
+                  {results.length === 0 ? (
+                    <p>Chưa có kết quả nào được lưu.</p>
+                  ) : (
+                    <ul className="results-list">
+                      {results.map((item, index) => (
+                        <li className="results-item" key={`${item.timestamp}-${index}`}>
+                          <span>
+                            <span className="results-time">
+                              {formatDuration(item.duration)}
+                            </span>
+                            <span className="results-date">
+                              {" "}
+                              {new Date(item.timestamp).toLocaleString("vi-VN")} ·{" "}
+                              {item.accuracy != null ? item.accuracy : 0}% ·{" "}
+                              {item.lineCount || 1} câu
+                              {item.kidName ? (
+                                <span>
+                                  {" · "}
+                                  <span className="results-name">{item.kidName}</span>
+                                </span>
+                              ) : (
+                                ""
+                              )}
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            className="btn-close"
+                            onClick={() => setSelectedResult(item)}
+                          >
+                            <i className="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            Chi tiết
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <button
+                    type="button"
+                    className="btn-close"
+                    onClick={() => setShowResults(false)}
+                  >
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    Đóng
+                  </button>
+                </div>
+              </div>
+            )}
+            {selectedResult && (
+              <div className="modal" role="dialog" aria-modal="true">
+                <div className="modal-card">
+                  <h3>Chi tiết bài gõ</h3>
+                  <div className="details-list">
+                    <div className="details-label">Thông tin:</div>
+                    <div>
+                      Thời gian: {formatDuration(selectedResult.duration || 0)} ·
+                      Độ chính xác:{" "}
+                      {selectedResult.accuracy != null
+                        ? selectedResult.accuracy
+                        : 0}
+                      % · Số câu: {selectedResult.lineCount || 1}
+                      {selectedResult.kidName
+                        ? ` · Tên: ${selectedResult.kidName}`
+                        : ""}
+                    </div>
+                  </div>
+                  <div className="details-list">
+                    <div className="details-label">Câu gốc:</div>
+                    <div>{selectedResult.targetText || "-"}</div>
+                  </div>
+                  <div className="details-list">
+                    <div className="details-label">Câu của bé:</div>
+                    <div>{selectedResult.typedText || "-"}</div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    onClick={() => setSelectedResult(null)}
+                  >
+                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    Đóng
+                  </button>
+                </div>
+              </div>
+            )}
+            {showResume && (
+              <div className="modal" role="dialog" aria-modal="true">
+                <div className="modal-card">
+                  <h3>Chưa hoàn thành</h3>
+                  <p>Bé đang dở bài luyện gõ. Có muốn tiếp tục không?</p>
+                  <div className="actions-row">
+                    <button type="button" className="btn-start" onClick={handleResume}>
+                      <i className="fa-solid fa-play" aria-hidden="true"></i>
+                      Tiếp tục
+                    </button>
+                    <button type="button" className="btn-stop" onClick={handleDiscard}>
+                      <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                      Bỏ qua
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+            {showNamePrompt && (
+              <div className="modal" role="dialog" aria-modal="true">
+                <div className="modal-card">
+                  <h3>Nhập tên của bé</h3>
+                  <p>Vui lòng nhập tên để lưu cho lần sau.</p>
+                  <input
+                    className="modal-input"
+                    type="text"
+                    value={kidName}
+                    onChange={(event) => setKidName(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        handleSaveKidName();
+                      }
+                    }}
+                    placeholder="Tên của bé"
+                  />
+                  <button
+                    type="button"
+                    className="btn-start"
+                    onClick={handleSaveKidName}
+                    disabled={!normalizeKidName(kidName)}
+                  >
+                    <i className="fa-solid fa-check" aria-hidden="true"></i>
+                    Lưu tên
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch((error) => {
+            console.warn("Không thể đăng ký Service Worker.", error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
